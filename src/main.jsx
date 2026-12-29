@@ -531,7 +531,7 @@ useEffect(() => {
                 {photos.map(([label, file], i) => (
                   <button
                     className={'gallery-item g' + i}
-                    key={file}
+                    key={`${file}-${i}`}
                     onClick={() => openRoom([file])}
                   >
                     <img
@@ -689,7 +689,10 @@ useEffect(() => {
           <button
             className="lightbox-close"
             aria-label="Close"
-            onClick={closeLightbox}
+            onClick={event => {
+              event.stopPropagation();
+              closeLightbox();
+            }}
           >
             <X />
           </button>
