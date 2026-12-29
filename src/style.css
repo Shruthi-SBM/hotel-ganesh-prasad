@@ -607,3 +607,68 @@ p, .page-head > p, .hero-copy > p { letter-spacing: .01em; }
     height: 240px;
   }
 }
+/* FINAL MOBILE LAYOUT FIX */
+@media screen and (max-width: 760px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    display: block !important;
+    width: 100% !important;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .mobile-head {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .main-content {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 20px !important;
+    box-sizing: border-box;
+  }
+
+  .home-cover {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .page-head,
+  .room-type-grid,
+  .gallery-grid,
+  .contact-grid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .room-type-grid,
+  .gallery-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-line {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .map-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
