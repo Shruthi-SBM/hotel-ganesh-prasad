@@ -92,7 +92,41 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   }, [dark]);
+useEffect(() => {
+  if (!window.history.state?.hgpPage) {
+    window.history.replaceState(
+      { hgpPage: 'Home', hgpLightbox: null },
+      '',
+      window.location.href
+    );
+  }
 
+  const handlePopState = event => {
+    const state = event.state || { hgpPage: 'Home', hgpLightbox: null };
+    setPage(state.hgpPage || 'Home');
+    setLightbox(state.hgpLightbox || null);
+    setDrawer(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.addEventListener('popstate', handlePopState);
+  return () => window.removeEventListener('popstate', handlePopState);
+}, []);
+
+useEffect(() => {
+  const handleKeyDown = event => {
+    if (event.key === 'Escape' && lightbox) {
+      if (window.history.state?.hgpLightbox) {
+        window.history.back();
+      } else {
+        setLightbox(null);
+      }
+    }
+  };
+
+  window.addEventListener('keydown', handleKeyDown);
+  return () => window.removeEventListener('keydown', handleKeyDown);
+}, [lightbox]);
   useEffect(() => {
     const el = document.querySelector('.main-content');
 
@@ -123,26 +157,63 @@ function App() {
     return () => window.removeEventListener('mousemove', fn);
   }, []);
 
-  const go = p => {
-    setPage(p);
+  const go = nextPage => {
+    if (nextPage === page) {
+      setDrawer(false);
+      return;
+    }
+
+    window.history.pushState(
+      { hgpPage: nextPage, hgpLightbox: null },
+      '',
+      window.location.href
+    );
+
+    setPage(nextPage);
     setDrawer(false);
     setLightbox(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openRoom = files => {
-    setLightbox({ files, index: 0 });
+    const nextLightbox = { files, index: 0 };
+
+    window.history.pushState(
+      { hgpPage: page, hgpLightbox: nextLightbox },
+      '',
+      window.location.href
+    );
+
+    setLightbox(nextLightbox);
+  };
+
+  const closeLightbox = () => {
+    if (window.history.state?.hgpLightbox) {
+      window.history.back();
+    } else {
+      setLightbox(null);
+    }
   };
 
   const movePhoto = delta => {
-    setLightbox(v =>
-      v
-        ? {
-            ...v,
-            index: (v.index + delta + v.files.length) % v.files.length
-          }
-        : v
-    );
+    setLightbox(current => {
+      if (!current) return current;
+
+      const nextLightbox = {
+        ...current,
+        index: (current.index + delta + current.files.length) % current.files.length
+      };
+
+      if (window.history.state?.hgpLightbox) {
+        window.history.replaceState(
+          { ...window.history.state, hgpLightbox: nextLightbox },
+          '',
+          window.location.href
+        );
+      }
+
+      return nextLightbox;
+    });
   };
 
   return (
@@ -612,13 +683,13 @@ function App() {
       {lightbox && (
         <div
           className="lightbox"
-          onClick={() => setLightbox(null)}
+          onClick={closeLightbox}
         >
 
           <button
             className="lightbox-close"
             aria-label="Close"
-            onClick={() => setLightbox(null)}
+            onClick={closeLightbox}
           >
             <X />
           </button>
