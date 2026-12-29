@@ -787,3 +787,85 @@ p, .page-head > p, .hero-copy > p { letter-spacing: .01em; }
     width: 100% !important;
   }
 }
+
+/* MOBILE — SHOW THE COMPLETE HOTEL PHOTOGRAPH */
+@media screen and (max-width: 760px) {
+
+  .home-cover {
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 -20px !important;
+    overflow: hidden !important;
+    background: #17140e !important;
+    perspective: none !important;
+    transform: none !important;
+  }
+
+  /* Complete original photograph, without cropping */
+  .home-cover-photo {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .home-cover-shade {
+    display: none !important;
+  }
+
+  .hero-depth-ring {
+    display: none !important;
+  }
+
+  /* Place hotel title and button below the photograph */
+  .home-cover-content {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    padding: 28px 24px 30px !important;
+    background: #17140e !important;
+    animation: none !important;
+  }
+
+  .home-cover-content h1 {
+    font-size: clamp(36px, 9vw, 48px) !important;
+    line-height: 1.12 !important;
+    margin: 18px 0 12px !important;
+  }
+
+  .home-cover-content p {
+    font-size: 19px !important;
+  }
+
+  .home-cover-actions {
+    margin-top: 22px !important;
+  }
+
+  /* Restaurant and lodging information */
+  .cover-bottom {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    transform: none !important;
+  }
+
+  .cover-service {
+    padding: 17px 22px !important;
+  }
+
+  .cover-service + .cover-service {
+    border-left: 0 !important;
+    border-top: 1px solid #ffffff4d !important;
+  }
+}
