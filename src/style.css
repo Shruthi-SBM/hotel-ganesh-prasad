@@ -734,3 +734,56 @@ p, .page-head > p, .hero-copy > p { letter-spacing: .01em; }
   }
 }
 
+
+/* FINAL FIX — MOBILE HOME FULL BLEED */
+@media screen and (max-width: 760px) {
+
+  .main-content:has(.home-cover) {
+    width: 100vw !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .home-cover {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 680px !important;
+    min-height: 680px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .home-cover-photo {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: none !important;
+  }
+
+  .home-cover-shade {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+
+  .home-cover-content {
+    left: 24px !important;
+    right: 24px !important;
+    top: 40% !important;
+  }
+
+  .cover-bottom {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+}
