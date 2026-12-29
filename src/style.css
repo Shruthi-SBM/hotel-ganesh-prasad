@@ -869,3 +869,121 @@ p, .page-head > p, .hero-copy > p { letter-spacing: .01em; }
     border-top: 1px solid #ffffff4d !important;
   }
 }
+
+/* MOBILE HOME — LAPTOP-STYLE HERO */
+@media screen and (max-width: 760px) {
+
+  .home-cover {
+    position: relative !important;
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 -20px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #17140e !important;
+    perspective: none !important;
+    transform: none !important;
+  }
+
+  /* Full hotel image */
+  .home-cover-photo {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  /* Dark overlay for readable text */
+  .home-cover-shade {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(12,10,7,.65),
+        rgba(12,10,7,.20)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(10,9,7,.75),
+        transparent 65%
+      ) !important;
+    z-index: 1;
+  }
+
+  .hero-depth-ring {
+    display: none !important;
+  }
+
+  /* Hotel title on image */
+  .home-cover-content {
+    position: absolute !important;
+    left: 24px !important;
+    right: 20px !important;
+    top: 38% !important;
+    bottom: auto !important;
+    z-index: 2 !important;
+    padding: 0 !important;
+    transform: translateY(-20%) !important;
+    text-align: left !important;
+    background: transparent !important;
+    animation: none !important;
+  }
+
+  .home-kicker {
+    font-size: 9px !important;
+    letter-spacing: .20em !important;
+  }
+
+  .home-cover-content h1 {
+    font-size: clamp(34px, 8.5vw, 48px) !important;
+    line-height: 1.12 !important;
+    margin: 16px 0 12px !important;
+  }
+
+  .home-cover-content p {
+    font-size: 18px !important;
+  }
+
+  .home-cover-actions {
+    margin-top: 22px !important;
+  }
+
+  .cover-btn {
+    padding: 14px 18px !important;
+    font-size: 11px !important;
+  }
+
+  /* Restaurant and lodging overlay */
+  .cover-bottom {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    z-index: 3 !important;
+    transform: none !important;
+    background: rgba(17,14,10,.65) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .cover-service {
+    padding: 12px 20px !important;
+  }
+
+  .cover-service + .cover-service {
+    border-left: 0 !important;
+    border-top: 1px solid #ffffff4d !important;
+  }
+}
