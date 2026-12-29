@@ -394,7 +394,6 @@ function App() {
                     Choose your <em>stay.</em>
                   </>
                 }
-                desc="Explore the different room and dormitory options available at Hotel Ganesh Prasad."
               />
 
               <div className="room-type-grid">
