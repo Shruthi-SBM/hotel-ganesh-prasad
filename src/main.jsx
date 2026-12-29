@@ -407,7 +407,7 @@ useEffect(() => {
                       className="cover-btn cover-btn-solid"
                       onClick={() => go('Rooms & Stay')}
                     >
-                      Explore stay
+                      Explore Stay
                       <ArrowUpRight size={16} />
                     </button>
 
