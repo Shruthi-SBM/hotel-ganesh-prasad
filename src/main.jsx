@@ -45,12 +45,12 @@ const roomTypes = [
     files: ['room-1.webp', 'room-2.webp']
   },
   {
-    name: 'Single Bedroom',
+    name: 'Single Bed Room',
     desc: 'A simple, comfortable space for one guest.',
     files: ['room-5.png']
   },
   {
-    name: 'Special Bedroom',
+    name: 'Special Bed Room',
     desc: 'Explore our special room interiors.',
     files: ['room-3.webp', 'room-4.webp']
   },
